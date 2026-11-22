@@ -43,8 +43,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const productsRows = await fetchRpc('get_products_by_company', { p_company_id: id }, true);
     const products = productsRows.map(mapProduct);
 
-    // Plan gratuit : 2 produits visibles par entreprise. On n'affiche que le NOMBRE des autres (jamais leurs noms).
-    // Ignoré tant que backend/supabase_free_plan_visibility_2026_11.sql n'est pas exécuté.
+    // Plan gratuit : seuls les TYPES d'équipements sont visibles, pas les produits (Premium : produits et caractéristiques).
+    // On n'affiche que le NOMBRE de produits référencés, jamais leurs noms. Ignoré tant que le script SQL de visibilité n'est pas exécuté.
     let hiddenCount = 0;
     if (!c.premium) {
       try {
@@ -139,7 +139,10 @@ function renderCompany(c, products) {
             ${loggedIn ? `<div class="modal-prod-specs">${p.specs.slice(0, 2).map(s => escapeHtml(localize(s.l, s.lEn)) + ' : ' + escapeHtml(localize(s.v, s.vEn))).join(' · ')}</div>` : ''}
           </a>`).join('')}
       </div>
-      ${window._entHidden ? `<p class="spec-source" style="font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0 0">${escapeHtml(t('ent_hidden_products').replace('{n}', window._entHidden))}</p>` : ''}
+    </div>` : ''}
+    ${!c.premium && window._entHidden ? `
+    <div class="modal-section">
+      <p class="spec-source" style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:0">⭐ ${escapeHtml(t('ent_hidden_products').replace('{n}', window._entHidden))}</p>
     </div>` : ''}
     ${loggedIn ? '' : lockBoxHtml('')}
     <div class="modal-actions">

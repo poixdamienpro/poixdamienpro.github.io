@@ -62,24 +62,24 @@ const PLANS = [
     {ok:true, text:"Aucune carte bancaire requise"}
   ]},
   {name:"Fournisseur · Référencement",price:"Gratuit",period:"pour toujours",highlight:true,target:"submit",desc:"Votre entreprise référencée gratuitement. Vous ne payez que sur résultat.",cta:"Référencer mon entreprise",ctaClass:"primary",features:[
-    {ok:true, text:"Fiche entreprise et jusqu'à 2 produits dans l'annuaire"},
+    {ok:true, text:"Fiche entreprise avec vos types d'équipements, visible de tous les acheteurs"},
     {ok:true, text:"1 compte fournisseur"},
     {ok:true, text:"Aucun paiement pour être listé ou visible"},
     {ok:true, text:"Vous choisissez d'accepter ou refuser chaque demande de contact"},
     {ok:true, text:"Payez uniquement les demandes que vous acceptez"},
     {ok:false,text:"Badge Vérifié Premium"},
     {ok:false,text:"Priorité dans les résultats de recherche"},
-    {ok:false,text:"Produits illimités"},
+    {ok:false,text:"Vos produits et leurs caractéristiques visibles des acheteurs"},
     {ok:false,text:"Plusieurs comptes pour votre équipe"},
     {ok:false,text:"Accès aux dossiers RFQ / RFI / RFP"}
   ]},
-  {name:"Fournisseur Premium",price:"Sur devis",period:"",highlight:false,target:"supplier",href:"mailto:contact@buy-inner.com?subject=Offre%20Premium%20fournisseur",desc:"Pour les fabricants qui veulent maximiser leur visibilité et leurs leads. Disponible une fois votre entreprise revendiquée.",cta:"Demander un devis",ctaClass:"secondary",features:[
+  {name:"Fournisseur Premium",price:"Sur devis",period:"",highlight:false,target:"supplier",desc:"Pour les fabricants qui veulent maximiser leur visibilité et leurs leads. Disponible une fois votre entreprise revendiquée.",cta:"Demander un devis",ctaClass:"secondary",features:[
     {ok:true, text:"Tout le plan Référencement"},
     {ok:true, text:"Badge ★ PREMIUM et mise en avant prioritaire"},
     {ok:true, text:"Profil enrichi : vidéo, datasheets, certifications"},
     {ok:true, text:"Dashboard analytics : vues, clics, demandes"},
     {ok:true, text:"Équipe : jusqu'à 20 comptes, invitations par email"},
-    {ok:true, text:"Fiches produits illimitées (2 en gratuit)"},
+    {ok:true, text:"Vos produits et leurs caractéristiques visibles de tous les acheteurs"},
     {ok:true, text:"Accès aux dossiers RFQ / RFI / RFP : consulter et répondre (déposer pour les systémiers)"},
     {ok:true, text:"Support dédié à l'intégration"}
   ]},
@@ -94,30 +94,30 @@ const PLANS_EN = [
     {ok:true, text:"No credit card required"}
   ]},
   {name:"Supplier · Listing",price:"Free",period:"forever",highlight:true,target:"submit",desc:"Your company listed for free. You only pay on results.",cta:"List my company",ctaClass:"primary",features:[
-    {ok:true, text:"Company page and up to 2 products in the directory"},
+    {ok:true, text:"Company page with your equipment types, visible to every buyer"},
     {ok:true, text:"1 supplier account"},
     {ok:true, text:"No payment to be listed or visible"},
     {ok:true, text:"You choose to accept or decline each contact request"},
     {ok:true, text:"Pay only for the requests you accept"},
     {ok:false,text:"Verified Premium badge"},
     {ok:false,text:"Priority in search results"},
-    {ok:false,text:"Unlimited products"},
+    {ok:false,text:"Your products and their specs visible to buyers"},
     {ok:false,text:"Multiple accounts for your team"},
     {ok:false,text:"Access to RFQ / RFI / RFP files"}
   ]},
-  {name:"Supplier Premium",price:"On quote",period:"",highlight:false,target:"supplier",href:"mailto:contact@buy-inner.com?subject=Offre%20Premium%20fournisseur",desc:"For manufacturers who want to maximize their visibility and leads. Available once your company has been claimed.",cta:"Request a quote",ctaClass:"secondary",features:[
+  {name:"Supplier Premium",price:"On quote",period:"",highlight:false,target:"supplier",desc:"For manufacturers who want to maximize their visibility and leads. Available once your company has been claimed.",cta:"Request a quote",ctaClass:"secondary",features:[
     {ok:true, text:"Everything in the Listing plan"},
     {ok:true, text:"★ PREMIUM badge and priority placement"},
     {ok:true, text:"Enriched profile: video, datasheets, certifications"},
     {ok:true, text:"Analytics dashboard: views, clicks, requests"},
     {ok:true, text:"Team: up to 20 accounts, invitations by email"},
-    {ok:true, text:"Unlimited product pages (2 on the free plan)"},
+    {ok:true, text:"Your products and their specs visible to every buyer"},
     {ok:true, text:"Access to RFQ / RFI / RFP files: browse and respond (post, for system integrators)"},
     {ok:true, text:"Dedicated onboarding support"}
   ]},
 ];
 const FAQ_EN = [
-  {q:"Do I have to pay to have my company listed?",a:"No. Basic listing is, and will always be, free: your company page and up to 2 products. You never pay to be listed or visible in the directory. Unlimited products, RFQ access and team accounts come with the Premium plan."},
+  {q:"Do I have to pay to have my company listed?",a:"No. Basic listing is, and will always be, free: your company page and the types of equipment you make. You never pay to be listed or visible in the directory. Visibility of your products and their specs, RFQ access and team accounts come with the Premium plan."},
   {q:"How does pay-per-lead work?",a:"When an engineer requests a quote on your page, we offer you the contact. You choose to accept it (the rate is shown before you accept) or decline it at no cost. No invoice is ever sent without your explicit agreement."},
   {q:"Do buyers have to pay to see specs or contact a supplier?",a:"No. Buyer access is entirely free. The directory, the full technical sheets, the datasheets and the supplier map are available with a free account. Quote requests are unlimited, with no credit card."},
   {q:"How does the supplier Premium badge work?",a:"Your company appears at the top of relevant results, with a gold frame and the ★ PREMIUM badge. Premium is offered on quote."},
@@ -127,7 +127,7 @@ const FAQ_EN = [
   {q:"Is the site indexed on Google?",a:"Our guides, news and presentation pages are. The company and product pages are reserved for registered accounts and are not indexed."},
 ];
 const FAQ = [
-  {q:"Dois-je payer pour que mon entreprise soit référencée ?",a:"Non. Le référencement de base est et restera toujours gratuit : votre fiche entreprise et jusqu'à 2 produits. Vous ne payez jamais pour être listé ou visible dans l'annuaire. Les produits illimités, l'accès aux RFQ et les comptes d'équipe sont inclus dans l'offre Premium."},
+  {q:"Dois-je payer pour que mon entreprise soit référencée ?",a:"Non. Le référencement de base est et restera toujours gratuit : votre fiche entreprise et les types d'équipements que vous fabriquez. Vous ne payez jamais pour être listé ou visible dans l'annuaire. La visibilité de vos produits et de leurs caractéristiques, l'accès aux RFQ et les comptes d'équipe sont inclus dans l'offre Premium."},
   {q:"Comment fonctionne le paiement par lead ?",a:"Quand un ingénieur demande un devis sur votre fiche, nous vous proposons le contact. Vous choisissez de l'accepter (le tarif vous est indiqué avant l'acceptation) ou de le refuser, sans frais. Aucune facture n'est jamais envoyée sans votre accord explicite."},
   {q:"Les acheteurs doivent-ils payer pour voir les specs ou contacter un fournisseur ?",a:"Non. L'accès acheteur est entièrement gratuit. L'annuaire, les fiches techniques complètes, les datasheets et la carte des fournisseurs sont accessibles avec un compte gratuit. Les demandes de devis sont illimitées, sans carte bancaire."},
   {q:"Comment fonctionne le badge Premium fournisseur ?",a:"Votre entreprise apparaît en tête des résultats pertinents, avec un encadré doré et le badge ★ PREMIUM. Premium est proposé sur devis."},

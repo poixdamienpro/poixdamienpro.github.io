@@ -217,8 +217,7 @@ function specSourceHtml(p) {
   let host = '';
   try { host = new URL(p.datasheetUrl).hostname.replace(/^www\./, ''); } catch (e) { /* pas de lien exploitable */ }
   const src = host ? t('prod_source').replace('{host}', escapeHtml(host)) : t('prod_source_none');
-  const subject = encodeURIComponent(t('prod_report_subject') + ' ' + p.name + ' (' + p.maker + ')');
-  return `<p class="spec-source" style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0">${src} ${t('prod_source_note')} <a href="mailto:contact@buy-inner.com?subject=${subject}">${t('prod_report')}</a></p>`;
+  return `<p class="spec-source" style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0">${src} ${t('prod_source_note')}</p>`;
 }
 
 // Charge COMPANIES/PRODUCTS/INDUSTRIES/PROD_CATS depuis Supabase.

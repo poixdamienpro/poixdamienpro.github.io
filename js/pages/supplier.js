@@ -64,7 +64,7 @@ function renderPremiumBox() {
     el.innerHTML = `
       <div class="sup-premium-upsell">
         <span>${t('sp_premium_upsell')}</span>
-        <a id="sup-premium-btn" class="btn-add-product" href="mailto:contact@buy-inner.com?subject=Offre%20Premium%20fournisseur&body=${encodeURIComponent(supplierCompany.name || '')}">${t('sp_premium_btn')}</a>
+        <a id="sup-premium-btn" class="btn-add-product" href="pricing.html">${t('sp_premium_btn')}</a>
       </div>`;
   }
 }
@@ -402,7 +402,7 @@ async function loadSupplierProducts() {
     renderSupplierStats();
     renderProductLimit();
     if (!products || !products.length) { list.innerHTML = `<p class="sup-empty">${t('sp_no_products')}</p>`; renderHiddenNote(0, null); return; }
-    // Plan gratuit : 2 produits visibles par les autres entreprises (backend/supabase_free_plan_visibility_2026_11.sql).
+    // Plan gratuit : aucun produit visible par les autres entreprises, seulement les types d'équipements (script SQL de visibilité).
     // Appel direct (pas supplierFetch) : une erreur ici ne doit jamais déconnecter le fournisseur.
     let visibleIds = null;
     if (!supplierCompany.premium) {
@@ -438,13 +438,13 @@ async function loadSupplierProducts() {
 }
 
 // Mention sous « Vos produits » : tous les produits détectés restent enregistrés, mais sans Premium les autres
-// entreprises n'en voient que FREE_PRODUCT_LIMIT. Rien n'est supprimé.
+// entreprises ne voient que les types d'équipements, pas les produits. Rien n'est supprimé.
 function renderHiddenNote(total, visibleIds) {
   const note = document.getElementById('sup-hidden-note');
   if (!note) return;
-  if (!visibleIds || total <= FREE_PRODUCT_LIMIT || total <= visibleIds.size) { note.style.display = 'none'; return; }
-  const msg = t('sp_hidden_note').replace('{n}', total).replace('{limit}', FREE_PRODUCT_LIMIT);
-  note.innerHTML = `${escapeHtml(msg)} <a href="mailto:contact@buy-inner.com?subject=Offre%20Premium%20fournisseur" style="margin-left:6px">${t('sp_hidden_link')}</a>`;
+  if (!visibleIds || total === 0 || total <= visibleIds.size) { note.style.display = 'none'; return; }
+  const msg = t('sp_hidden_note').replace('{n}', total);
+  note.innerHTML = `${escapeHtml(msg)} <a href="pricing.html" style="margin-left:6px">${t('sp_hidden_link')}</a>`;
   note.style.display = 'block';
 }
 

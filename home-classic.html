@@ -33,7 +33,6 @@
       "name": "Buy-inner",
       "url": "https://www.buy-inner.com/",
       "logo": "https://www.buy-inner.com/assets/logo-512.png",
-      "email": "contact@buy-inner.com",
       "description": "Annuaire et place de marché B2B des composants et équipementiers industriels : specs comparables, fiches relues, demande de devis en un clic.",
       "founder": [
         {
@@ -57,7 +56,6 @@
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
-        "email": "contact@buy-inner.com",
         "availableLanguage": [
           "fr",
           "en"
@@ -140,10 +138,9 @@
 </div>
 
 <section class="cat-sec" aria-label="Chiffres clés" data-i18n-aria="aria_keyfigures">
-  <div class="home-stats">
+  <div class="home-stats" style="grid-template-columns:repeat(3,1fr)">
     <div class="home-stat"><span class="n" id="stat-makers">…</span><span class="l" data-i18n="stat_makers">Fabricants référencés</span></div>
-    <div class="home-stat"><span class="n" id="stat-products">…</span><span class="l" data-i18n="stat_products">Fiches produits</span></div>
-    <div class="home-stat"><span class="n" id="stat-categories">…</span><span class="l" data-i18n="stat_categories">Catégories produits</span></div>
+    <div class="home-stat"><span class="n" id="stat-types">…</span><span class="l" data-i18n="stat_types">Types d'équipements</span></div>
     <div class="home-stat"><span class="n" id="stat-industries">…</span><span class="l" data-i18n="stat_industries">Industries couvertes</span></div>
   </div>
 </section>
@@ -219,7 +216,7 @@
 async function homeStats() {
   try {
     const s = await fetchPublicStats();
-    [['stat-makers', s.n_companies], ['stat-products', s.n_products], ['stat-categories', s.n_categories], ['stat-industries', s.n_industries]].forEach(([id, v]) => {
+    [['stat-makers', s.n_companies], ['stat-types', s.n_categories], ['stat-industries', s.n_industries]].forEach(([id, v]) => {
       const el = document.getElementById(id); if (el && v != null) el.textContent = v;
     });
   } catch (e) { /* on garde « … » plutôt qu'un chiffre faux */ }
