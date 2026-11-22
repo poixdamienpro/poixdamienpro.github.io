@@ -401,14 +401,32 @@ async function loadSupplierProducts() {
     supStatProducts = (products && products.length) || 0;
     renderSupplierStats();
     renderProductLimit();
-    if (!products || !products.length) { list.innerHTML = `<p class="sup-empty">${t('sp_no_products')}</p>`; return; }
+    if (!products || !products.length) { list.innerHTML = `<p class="sup-empty">${t('sp_no_products')}</p>`; renderHiddenNote(0, null); return; }
+    // Plan gratuit : 2 produits visibles par les autres entreprises (backend/supabase_free_plan_visibility_2026_11.sql).
+    // Appel direct (pas supplierFetch) : une erreur ici ne doit jamais déconnecter le fournisseur.
+    let visibleIds = null;
+    if (!supplierCompany.premium) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_visible_product_ids`, {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + sessionStorage.getItem('sup_access_token'), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_company_id: supplierCompany.id }),
+        });
+        if (res.ok) visibleIds = new Set((await res.json()).map(r => r.product_id));
+      } catch (e) { visibleIds = null; }
+    }
+    renderHiddenNote(products.length, visibleIds);
     list.innerHTML = products.map(p => `
       <div class="sup-prod">
         <div class="sup-prod-main">
           <span class="sup-prod-name">${escapeHtml(p.name)}</span>
           <span class="sup-prod-cat">${escapeHtml(p.category)}</span>
         </div>
-        <span class="sup-pill sup-pill-ok">${t('sp_published')}</span>
+        ${visibleIds
+          ? (visibleIds.has(p.id)
+              ? `<span class="sup-pill sup-pill-ok">${t('sp_pill_visible')}</span>`
+              : `<span class="sup-pill sup-pill-pending">${t('sp_pill_hidden')}</span>`)
+          : `<span class="sup-pill sup-pill-ok">${t('sp_published')}</span>`}
         <div class="sup-prod-actions">
           <button class="btn-add-product sup-btn-sm" onclick="openSupplierProductForm('${p.id}')">${t('acc_edit')}</button>
           <button class="btn-remove-product" onclick="requestDeleteProduct('${p.id}','${escapeJsAttr(p.name)}')">${t('sp_delete')}</button>
@@ -417,6 +435,17 @@ async function loadSupplierProducts() {
   } catch (err) {
     list.innerHTML = `<p style="color:#E06A52;font-size:13px">${err.message}</p>`;
   }
+}
+
+// Mention sous « Vos produits » : tous les produits détectés restent enregistrés, mais sans Premium les autres
+// entreprises n'en voient que FREE_PRODUCT_LIMIT. Rien n'est supprimé.
+function renderHiddenNote(total, visibleIds) {
+  const note = document.getElementById('sup-hidden-note');
+  if (!note) return;
+  if (!visibleIds || total <= FREE_PRODUCT_LIMIT || total <= visibleIds.size) { note.style.display = 'none'; return; }
+  const msg = t('sp_hidden_note').replace('{n}', total).replace('{limit}', FREE_PRODUCT_LIMIT);
+  note.innerHTML = `${escapeHtml(msg)} <a href="mailto:contact@buy-inner.com?subject=Offre%20Premium%20fournisseur" style="margin-left:6px">${t('sp_hidden_link')}</a>`;
+  note.style.display = 'block';
 }
 
 async function loadSupplierSubmissions() {

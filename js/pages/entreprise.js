@@ -43,6 +43,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const productsRows = await fetchRpc('get_products_by_company', { p_company_id: id }, true);
     const products = productsRows.map(mapProduct);
 
+    // Plan gratuit : 2 produits visibles par entreprise. On n'affiche que le NOMBRE des autres (jamais leurs noms).
+    // Ignoré tant que backend/supabase_free_plan_visibility_2026_11.sql n'est pas exécuté.
+    let hiddenCount = 0;
+    if (!c.premium) {
+      try {
+        const h = await fetchOne('get_hidden_products_count', { p_company_id: id }, true);
+        hiddenCount = (h && h.hidden_count) || 0;
+      } catch (e) { /* fonction absente ou indisponible : pas de mention */ }
+    }
+    window._entHidden = hiddenCount;
+
     // Caches pour re-rendu au changement de langue (voir onLangChange plus bas).
     window._entCompany = c;
     window._entProducts = products;
@@ -128,6 +139,7 @@ function renderCompany(c, products) {
             ${loggedIn ? `<div class="modal-prod-specs">${p.specs.slice(0, 2).map(s => escapeHtml(localize(s.l, s.lEn)) + ' : ' + escapeHtml(localize(s.v, s.vEn))).join(' · ')}</div>` : ''}
           </a>`).join('')}
       </div>
+      ${window._entHidden ? `<p class="spec-source" style="font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0 0">${escapeHtml(t('ent_hidden_products').replace('{n}', window._entHidden))}</p>` : ''}
     </div>` : ''}
     ${loggedIn ? '' : lockBoxHtml('')}
     <div class="modal-actions">
