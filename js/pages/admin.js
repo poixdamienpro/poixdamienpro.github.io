@@ -1495,6 +1495,9 @@ async function rejectRfqDossier(id) {
 let adminSvcRows = [];
 const SVC_STATUS_LABELS = { new: 'Nouvelle', in_progress: 'En cours', quoted: 'Devis envoyé', closed: 'Clôturée' };
 const SVC_OBJECTIVE_LABELS = { qualification: 'Qualification', transformation: 'Transformation', both: 'Qualification + transformation', unsure: 'À préciser' };
+// Origine de la demande : formulaire d'accompagnement (equipment_transformation) ou formulaire de
+// contact de la page services (js/pages/contact-form.js, un sujet par valeur).
+const SVC_SERVICE_LABELS = { equipment_transformation: 'Transformation d\'équipements', equipment_selection: 'Contact · choix d\'équipements', directory: 'Contact · annuaire et catalogue', rfq: 'Contact · appels d\'offres', premium: 'Contact · offre Premium', other: 'Contact · autre' };
 
 async function loadServiceRequests() {
   const list = document.getElementById('admin-svc-list');
@@ -1528,7 +1531,8 @@ function renderServiceRequests() {
   }
   list.innerHTML = rows.map(r => {
     const when = new Date(r.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-    const subject = encodeURIComponent('Votre demande d\'accompagnement — ' + r.equipment);
+    const isContact = r.service && r.service !== 'equipment_transformation';
+    const subject = encodeURIComponent(isContact ? 'Votre demande Buy-inner' : 'Votre demande d\'accompagnement — ' + r.equipment);
     const domains = [r.source_domain, r.target_domain].filter(Boolean).map(escapeHtml).join(' → ');
     return `
     <div class="admin-card" id="admin-svc-${r.id}"${r.status === 'new' ? ' style="border-left:3px solid var(--rust)"' : ''}>
@@ -1536,7 +1540,7 @@ function renderServiceRequests() {
         <div>
           <div class="admin-card-title">${escapeHtml(r.equipment)}</div>
           <div class="admin-card-meta">${escapeHtml(r.company)} · ${escapeHtml(r.contact_name)} · <a href="mailto:${escapeHtml(r.contact_email)}?subject=${subject}">${escapeHtml(r.contact_email)}</a>${r.contact_phone ? ' · ' + escapeHtml(r.contact_phone) : ''}</div>
-          <div class="admin-card-meta">Reçue le ${when} · ${r.lang === 'en' ? 'anglais' : 'français'}${domains ? ' · ' + domains : ''}${r.objective ? ' · ' + escapeHtml(SVC_OBJECTIVE_LABELS[r.objective] || r.objective) : ''}</div>
+          <div class="admin-card-meta">${escapeHtml(SVC_SERVICE_LABELS[r.service] || r.service || '')} · Reçue le ${when} · ${r.lang === 'en' ? 'anglais' : 'français'}${domains ? ' · ' + domains : ''}${r.objective ? ' · ' + escapeHtml(SVC_OBJECTIVE_LABELS[r.objective] || r.objective) : ''}</div>
         </div>
         <span class="tag" style="white-space:nowrap">${escapeHtml(SVC_STATUS_LABELS[r.status] || r.status)}</span>
       </div>

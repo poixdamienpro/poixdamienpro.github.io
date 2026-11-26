@@ -186,7 +186,7 @@ function closeModal(id) {
 // INFORMATION ET CONSENTEMENT SUR LES FORMULAIRES
 // Chaque formulaire qui collecte des données personnelles ou des contenus affiche une case obligatoire avec les liens
 // vers la politique de confidentialité (et les CGV pour la création de compte). Emplacement : <div data-consent="TYPE">
-// (TYPE = lead | service | signup | submit) ; les textes sont dans js/i18n.js (clés consent_*).
+// (TYPE = lead | service | contact | signup | submit) ; les textes sont dans js/i18n.js (clés consent_*).
 // ═══════════════════════════════
 const CONSENT_DOCS = { fr: { privacy: 'politique-confidentialite.html', terms: 'cgv.html' }, en: { privacy: 'en/privacy-policy.html', terms: 'en/terms.html' } };
 // Dates de « dernière mise à jour » des textes que la personne déclare avoir lus : à changer quand ces textes changent.
