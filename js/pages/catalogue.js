@@ -369,7 +369,10 @@ function renderProducts() {
   catCurrentId = null;
 
   if(!filtered.length) {
-    list.innerHTML = '<div class="dir-empty"><div style="font-size:28px;opacity:.4;margin-bottom:8px">🔍</div>' + (typeof t==='function'?t('cat_empty'):'Aucun produit ne correspond.') + '</div>';
+    // Les fiches ne sont publiées que pour les fabricants Premium : l'état vide renvoie vers l'annuaire, où les autres
+    // fabricants restent trouvables et contactables par types d'équipements.
+    list.innerHTML = '<div class="dir-empty"><div style="font-size:28px;opacity:.4;margin-bottom:8px">🔍</div>' + t('cat_empty_premium') +
+      '<div style="margin-top:14px"><a class="cat-cta cat-cta-solid" href="annuaire.html">' + t('cat_empty_link') + '</a></div></div>';
     if(preview) preview.innerHTML = '';
     return;
   }

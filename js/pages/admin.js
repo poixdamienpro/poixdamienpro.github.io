@@ -779,6 +779,19 @@ async function adminChangePassword(event) {
 let adminUsersCache = [];
 let adminUsersMe = null; // { id, isSuper } de l'admin connecté (renvoyé par le Worker)
 let adminUsersLoaded = false;
+// Filtre de la liste des comptes : trois groupes qui ne se recoupent pas (un admin rattaché à une entreprise compte
+// comme admin), plus « Tous ».
+let adminUsersFilter = 'all';
+const adminUserGroup = u => u.is_admin ? 'admin' : ((u.companies || []).length ? 'company' : 'none');
+function adminUsersSetFilter(f) { adminUsersFilter = f; renderAdminUsers(); }
+function renderAdminUsersFilter() {
+  const box = document.getElementById('admin-users-filter');
+  if (!box) return;
+  const n = { all: adminUsersCache.length, admin: 0, company: 0, none: 0 };
+  adminUsersCache.forEach(u => { n[adminUserGroup(u)]++; });
+  const labels = [['all', 'Tous'], ['admin', 'Administrateurs'], ['company', 'Rattachés à une entreprise'], ['none', 'Sans entreprise']];
+  box.innerHTML = labels.map(([k, l]) => `<button type="button" class="chip${adminUsersFilter === k ? ' active' : ''}" onclick="adminUsersSetFilter('${k}')">${l} (${n[k]})</button>`).join('');
+}
 let adminCompanySearchTimer = null;
 
 async function adminUsersCall(body) {
@@ -842,8 +855,9 @@ function renderAdminUsers() {
   if (!list) return;
   const me = adminUsersMe || {};
   const q = ((document.getElementById('admin-users-search') || {}).value || '').trim().toLowerCase();
-  const rows = adminUsersCache.filter(u => !q || (u.email || '').toLowerCase().includes(q) ||
-    u.companies.some(c => (c.name || '').toLowerCase().includes(q)));
+  renderAdminUsersFilter();
+  const rows = adminUsersCache.filter(u => (adminUsersFilter === 'all' || adminUserGroup(u) === adminUsersFilter) &&
+    (!q || (u.email || '').toLowerCase().includes(q) || u.companies.some(c => (c.name || '').toLowerCase().includes(q))));
   if (!rows.length) { list.innerHTML = '<div class="admin-empty">Aucun compte.</div>'; return; }
   const fmt = d => d ? new Date(d).toLocaleDateString('fr-FR') : '—';
   list.innerHTML = `<p style="font-size:11px;color:var(--muted);margin:0 0 8px">${rows.length} compte${rows.length > 1 ? 's' : ''}${rows.length > 100 ? ' (100 premiers affichés, affine la recherche)' : ''}</p>` +
