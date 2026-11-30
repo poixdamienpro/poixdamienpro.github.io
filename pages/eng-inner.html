@@ -68,7 +68,11 @@
 .ei-dots{display:flex;gap:6px}.ei-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
 .ei-try-bar .t{font-size:13.5px;color:rgba(243,241,236,.74)}
 .ei-try-bar .sp{flex:1}
-.ei-try iframe{display:block;width:100%;height:860px;border:0;background:#0F1820}
+.ei-launch{position:relative;display:block;text-decoration:none;background:#0F1820}
+.ei-launch img{display:block;width:100%;height:460px;object-fit:cover;object-position:top;opacity:.38;transition:opacity .25s}
+.ei-launch:hover img{opacity:.5}
+.ei-launch-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--rust);color:#fff;font-weight:700;font-size:16px;padding:16px 28px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);white-space:nowrap}
+.ei-launch:hover .ei-launch-btn{box-shadow:0 18px 40px rgba(212,80,10,.45)}
 .ei-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .ei-tip{border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;font-size:14px;color:rgba(243,241,236,.74)}
 .ei-tip b{color:#F3F1EC;font-weight:600}
@@ -87,7 +91,7 @@
 .ei-zoom p{color:rgba(243,241,236,.74);font-size:13.5px;margin:8px 2px 0}
 @media (max-width:900px){.ei-hero{grid-template-columns:1fr}.ei-chip{left:12px}}
 @media (max-width:860px){.ei-step,.ei-step:nth-child(even){grid-template-columns:1fr}.ei-step:nth-child(even) .ei-txt{order:0}}
-@media (max-width:760px){.ei-promises,.ei-tips,.ei-trust{grid-template-columns:1fr}.ei-try iframe{height:720px}}
+@media (max-width:760px){.ei-promises,.ei-tips,.ei-trust{grid-template-columns:1fr}.ei-launch img{height:320px}}
 </style>
 </head>
 <body class="theme-dark">
@@ -165,10 +169,13 @@
 <section class="ei-sec" id="demo" aria-labelledby="ei-demo-title" style="scroll-margin-top:90px">
   <span class="section-eyebrow">DÉMO INTERACTIVE</span>
   <h2 class="ei-h2" id="ei-demo-title">Essayez-le maintenant</h2>
-  <p class="ei-sec-lead">La démo fonctionne dans votre navigateur. Les produits, prix et datasheets sont fictifs, aucune donnée n'est envoyée.</p>
+  <p class="ei-sec-lead">La démo s'ouvre dans un nouvel onglet et fonctionne dans votre navigateur. Les produits, prix et datasheets sont fictifs, aucune donnée n'est envoyée.</p>
   <div class="ei-try">
     <div class="ei-try-bar"><span class="ei-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Eng-inner · démonstration</span><span class="sp"></span><a class="ei-btn ghost" style="padding:8px 14px;font-size:13px" href="eng-inner-demo.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
-    <iframe src="eng-inner-demo.html" title="Démo interactive d'Eng-inner" loading="lazy"></iframe>
+    <a class="ei-launch" href="eng-inner-demo.html" target="_blank" rel="noopener">
+      <img src="../assets/eng-inner/roadmap.webp" alt="" loading="lazy" width="2134" height="1598"/>
+      <span class="ei-launch-btn">Lancer la démo interactive ↗</span>
+    </a>
   </div>
   <div class="ei-tips">
     <div class="ei-tip"><b>1.</b> Cliquez sur « Importer une spec (PDF) », puis « Essayer avec l'exemple ».</div>
