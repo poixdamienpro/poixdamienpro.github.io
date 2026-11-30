@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Eng-inner : l'outil qui cherche, compare et documente vos équipements | Buy-inner</title>
+<meta name="description" content="Eng-inner, l'outil de Buy-inner pour les ingénieurs et les acheteurs : besoin, trade-off, roadmap de validation et plan de recette, sur votre poste. Démonstration interactive."/>
+<!-- noindex tant que le produit est en démonstration : à passer en index,follow au lancement -->
+<meta name="robots" content="noindex,follow"/>
+<link rel="canonical" href="https://www.buy-inner.com/pages/eng-inner.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Buy-inner"/>
+<meta property="og:title" content="Eng-inner : l'outil qui cherche, compare et documente vos équipements"/>
+<meta property="og:description" content="Besoin, trade-off, roadmap de validation et plan de recette, sur votre poste. Démonstration interactive."/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:url" content="https://www.buy-inner.com/pages/eng-inner.html"/>
+<meta property="og:image" content="https://www.buy-inner.com/assets/eng-inner/tradeoff.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="stylesheet" href="../css/fonts.css?v=20261028"/>
+<link rel="stylesheet" href="../css/styles.css"/>
+<link rel="icon" href="../assets/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"/>
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
+<script>window.ROOT_PREFIX = '../'; window.CURRENT_PAGE = 'eng-inner'; </script>
+<script src="../js/analytics.js"></script>
+<style>
+/* Page Eng-inner : mise en page propre à cette page (préfixe ei-) */
+.ei-wrap{max-width:1160px;box-sizing:border-box;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ei-hero{padding:40px 0 10px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.ei-hero .section-eyebrow,.ei-sec .section-eyebrow,.ei-final .section-eyebrow{color:#F0975C}
+.ei-title{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.2vw,60px);line-height:1.05;letter-spacing:-.01em;color:#F3F1EC;margin:12px 0 18px}
+.ei-title em{font-style:italic;color:#F0975C}
+.ei-lead{font-size:16.5px;line-height:1.75;color:rgba(243,241,236,.76);max-width:560px;margin:0 0 26px}
+.ei-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ei-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ei-btn.primary{background:var(--rust);color:#fff}
+.ei-btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(212,80,10,.35)}
+.ei-btn.ghost{border-color:rgba(255,255,255,.25);color:#F3F1EC}
+.ei-btn.ghost:hover{border-color:#F3F1EC}
+.ei-flag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:rgba(243,241,236,.5)}
+.ei-flag::before{content:"";width:8px;height:8px;border-radius:50%;background:#D2A23F}
+.ei-hero-shot{position:relative}
+.ei-hero-shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ei-chip{position:absolute;left:-14px;bottom:22px;background:#1C2B3A;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 14px;font-size:13px;max-width:250px;color:#F3F1EC}
+.ei-chip b{display:block;color:#3F9A72;font-weight:600}
+.ei-promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 10px}
+.ei-promise{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:12px;padding:20px 22px}
+.ei-promise b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;margin-bottom:6px;color:#F3F1EC}
+.ei-promise span{color:rgba(243,241,236,.74);font-size:14.5px;line-height:1.6}
+.ei-sec{padding:70px 0 0}
+.ei-h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.12;color:#F3F1EC;margin:6px 0 12px}
+.ei-sec-lead{color:rgba(243,241,236,.74);max-width:680px;margin:0 0 32px;line-height:1.7}
+.ei-steps{display:grid;gap:64px}
+.ei-step{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.ei-step:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.ei-step:nth-child(even) .ei-txt{order:2}
+.ei-num{font-family:var(--mono);font-size:12.5px;font-weight:700;color:#fff;background:var(--rust);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ei-step h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;margin:0 0 10px;color:#F3F1EC}
+.ei-step p{color:rgba(243,241,236,.74);margin:0 0 12px;line-height:1.7}
+.ei-step ul{margin:0;padding-left:18px;color:rgba(243,241,236,.74);font-size:15px;line-height:1.6}
+.ei-step li{margin-bottom:4px}
+.ei-shot{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%;text-align:left;font:inherit;color:inherit}
+.ei-shot img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.ei-shot small{display:block;margin-top:8px;font-size:12.5px;color:rgba(243,241,236,.5)}
+.ei-try{margin-top:8px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:#16222E;overflow:hidden}
+.ei-try-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ei-dots{display:flex;gap:6px}.ei-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.ei-try-bar .t{font-size:13.5px;color:rgba(243,241,236,.74)}
+.ei-try-bar .sp{flex:1}
+.ei-try iframe{display:block;width:100%;height:860px;border:0;background:#0F1820}
+.ei-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ei-tip{border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;font-size:14px;color:rgba(243,241,236,.74)}
+.ei-tip b{color:#F3F1EC;font-weight:600}
+.ei-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ei-trust div{border:1px solid rgba(255,255,255,.1);border-top:2px solid #5B8BB5;border-radius:12px;padding:20px 22px;background:rgba(255,255,255,.03)}
+.ei-trust b{display:block;font-size:16px;margin-bottom:6px;color:#F3F1EC}
+.ei-trust span{color:rgba(243,241,236,.74);font-size:14.5px;line-height:1.6}
+.ei-final{text-align:center;padding:80px 0 20px}
+.ei-final p{color:rgba(243,241,236,.72);margin:0 auto 24px;max-width:620px;font-size:15.5px}
+.ei-final .ei-ctas{justify-content:center}
+.ei-note{margin:44px 0 10px;font-size:13px;color:rgba(243,241,236,.5);text-align:center}
+.ei-zoom{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh}
+.ei-zoom::backdrop{background:rgba(5,10,14,.86)}
+.ei-zoom img{max-width:min(1400px,96vw);max-height:88vh;display:block;border-radius:10px}
+.ei-zoom .ei-close{position:absolute;top:10px;right:10px;background:#1C2B3A;color:#F3F1EC;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.ei-zoom p{color:rgba(243,241,236,.74);font-size:13.5px;margin:8px 2px 0}
+@media (max-width:900px){.ei-hero{grid-template-columns:1fr}.ei-chip{left:12px}}
+@media (max-width:860px){.ei-step,.ei-step:nth-child(even){grid-template-columns:1fr}.ei-step:nth-child(even) .ei-txt{order:0}}
+@media (max-width:760px){.ei-promises,.ei-tips,.ei-trust{grid-template-columns:1fr}.ei-try iframe{height:720px}}
+</style>
+</head>
+<body class="theme-dark">
+
+<div id="nav-slot"></div>
+<main class="cat-wrap ei-wrap">
+
+<section class="ei-hero">
+  <div>
+    <nav class="cat-crumb" aria-label="Fil d'ariane"><a href="../index.html">Accueil</a><span>›</span><a href="services.html">Services</a><span>›</span><span>Eng-inner</span></nav>
+    <span class="section-eyebrow">NOUVEAU · EN DÉMONSTRATION</span>
+    <h1 class="ei-title">L'outil qui cherche, compare et documente. <em>Vous testez et décidez.</em></h1>
+    <p class="ei-lead">Eng-inner, l'outil de Buy-inner pour les ingénieurs et les acheteurs, prend en charge le travail long de vos équipes : trouver les bons équipements, construire le trade-off, préparer la validation et la recette. Il tourne sur votre poste : vos données restent chez vous.</p>
+    <div class="ei-ctas">
+      <a class="ei-btn primary" href="#demo">Essayer la démo</a>
+      <a class="ei-btn ghost" href="services.html#contact" data-contact-subject="equipment_selection">Obtenir un devis</a>
+    </div>
+    <div class="ei-flag">Démonstration : produits, prix et datasheets fictifs</div>
+  </div>
+  <div class="ei-hero-shot">
+    <img src="../assets/eng-inner/tradeoff.webp" alt="Fiche produit comparée dans Eng-inner : caractéristiques, respect de la spécification, équivalent de test" width="2134" height="1686"/>
+    <div class="ei-chip"><b>Équivalent de test trouvé</b>Démarrez vos essais sans attendre la livraison.</div>
+  </div>
+</section>
+
+<div class="ei-promises">
+  <div class="ei-promise"><b>Moins de recherche</b><span>Le tri, la comparaison et la note de choix sont préparés pour vous, sources à l'appui.</span></div>
+  <div class="ei-promise"><b>Vos données chez vous</b><span>L'outil tourne sur votre poste, et l'analyse continue même sans réseau.</span></div>
+  <div class="ei-promise"><b>Une base de fabricants</b><span>L'annuaire Buy-inner, enrichi par les fabricants qui revendiquent leurs fiches, complété par le web.</span></div>
+</div>
+
+<section class="ei-sec" aria-labelledby="ei-how">
+  <span class="section-eyebrow">COMMENT ÇA MARCHE</span>
+  <h2 class="ei-h2" id="ei-how">Du besoin à la recette, dans un seul outil</h2>
+  <p class="ei-sec-lead">Six étapes, illustrées avec la démo. Cliquez sur une capture pour l'agrandir.</p>
+  <div class="ei-steps">
+    <article class="ei-step">
+      <div class="ei-txt"><span class="ei-num">1</span><h3>Décrivez ou importez votre besoin</h3>
+        <p>Écrivez votre besoin, déposez votre spécification en PDF, ou partez de la datasheet d'un équipement à remplacer.</p>
+        <ul><li>L'outil extrait encombrement, masse, interfaces, budget, délai et exigences techniques.</li><li>Vous corrigez ce qu'il a compris avant de lancer l'analyse.</li></ul></div>
+      <button class="ei-shot" type="button" data-zoom="../assets/eng-inner/besoin.webp" data-cap="Import d'une spécification et lecture automatique du besoin"><img src="../assets/eng-inner/besoin.webp" alt="Import d'une spécification PDF et panneau de lecture du besoin" loading="lazy" width="2134" height="2698"/><small>Import d'une spécification et lecture automatique du besoin</small></button>
+    </article>
+    <article class="ei-step">
+      <div class="ei-txt"><span class="ei-num">2</span><h3>Comparez les bons produits</h3>
+        <p>Les produits de la base Buy-inner et du web sont comparés à vos contraintes : coût, délai, zone de souveraineté et exigences techniques.</p>
+        <ul><li>Un équipement facile à trouver pour démarrer vos PoC tout de suite.</li><li>Datasheet en aperçu et en PDF.</li></ul></div>
+      <button class="ei-shot" type="button" data-zoom="../assets/eng-inner/tradeoff.webp" data-cap="Fiche comparée, contrôle de la spécification et équivalent de test"><img src="../assets/eng-inner/tradeoff.webp" alt="Fiche produit comparée avec pastilles de conformité et équivalent de test" loading="lazy" width="2134" height="1686"/><small>Fiche comparée, contrôle de la spécification et équivalent de test</small></button>
+    </article>
+    <article class="ei-step">
+      <div class="ei-txt"><span class="ei-num">3</span><h3>Un trade-off prêt à partager</h3>
+        <p>Comparatif technique et arguments pour et contre de chaque produit, prêts à coller dans vos documents.</p>
+        <ul><li>Meilleure et moins bonne valeur repérées.</li><li>Écarts à votre spécification signalés.</li></ul></div>
+      <button class="ei-shot" type="button" data-zoom="../assets/eng-inner/recap.webp" data-cap="Comparatif technique et tableau pour et contre"><img src="../assets/eng-inner/recap.webp" alt="Récapitulatif du trade-off : comparatif technique et colonnes pour et contre" loading="lazy" width="2134" height="3062"/><small>Comparatif technique et tableau pour et contre</small></button>
+    </article>
+    <article class="ei-step">
+      <div class="ei-txt"><span class="ei-num">4</span><h3>Planifiez la validation</h3>
+        <p>Une roadmap chiffrée du PoC à l'intégration : phases, équipe, jours-homme, coûts et équipements de test à acheter, louer ou confier à un laboratoire.</p>
+        <ul><li>Hypothèses modifiables, tout se recalcule.</li></ul></div>
+      <button class="ei-shot" type="button" data-zoom="../assets/eng-inner/roadmap.webp" data-cap="Roadmap de validation : coûts et planning"><img src="../assets/eng-inner/roadmap.webp" alt="Roadmap de validation avec indicateurs de durée, charge et coût, et planning des phases" loading="lazy" width="2134" height="1598"/><small>Roadmap de validation : coûts et planning</small></button>
+    </article>
+    <article class="ei-step">
+      <div class="ei-txt"><span class="ei-num">5</span><h3>Mêmes essais, niveaux adaptés</h3>
+        <p>Froid, chaud, vibrations, chocs, CEM : les essais d'environnement sont communs à vos domaines, seuls les niveaux changent. Une seule campagne au niveau le plus exigeant valide tous vos usages.</p></div>
+      <button class="ei-shot" type="button" data-zoom="../assets/eng-inner/env.webp" data-cap="Matrice des essais d'environnement par domaine"><img src="../assets/eng-inner/env.webp" alt="Matrice des essais d'environnement par domaine avec la campagne retenue" loading="lazy" width="2134" height="1022"/><small>Matrice des essais d'environnement par domaine</small></button>
+    </article>
+    <article class="ei-step">
+      <div class="ei-txt"><span class="ei-num">6</span><h3>Réceptionnez en confiance</h3>
+        <p>Un plan de recette généré depuis la datasheet, ou importé depuis le plan Excel ou Word de votre systémier. Saisissez vos mesures : verdict et écart se calculent seuls.</p>
+        <ul><li>Valeur attendue au choix : datasheet, votre plan ou votre valeur.</li><li>Export pour Excel.</li></ul></div>
+      <button class="ei-shot" type="button" data-zoom="../assets/eng-inner/recette.webp" data-cap="Plan de recette avec saisie des mesures et verdict"><img src="../assets/eng-inner/recette.webp" alt="Plan de recette : valeur attendue, valeur mesurée, conditions et verdict" loading="lazy" width="2134" height="1372"/><small>Plan de recette avec saisie des mesures et verdict</small></button>
+    </article>
+  </div>
+</section>
+
+<section class="ei-sec" id="demo" aria-labelledby="ei-demo-title" style="scroll-margin-top:90px">
+  <span class="section-eyebrow">DÉMO INTERACTIVE</span>
+  <h2 class="ei-h2" id="ei-demo-title">Essayez-le maintenant</h2>
+  <p class="ei-sec-lead">La démo fonctionne dans votre navigateur. Les produits, prix et datasheets sont fictifs, aucune donnée n'est envoyée.</p>
+  <div class="ei-try">
+    <div class="ei-try-bar"><span class="ei-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Eng-inner · démonstration</span><span class="sp"></span><a class="ei-btn ghost" style="padding:8px 14px;font-size:13px" href="eng-inner-demo.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
+    <iframe src="eng-inner-demo.html" title="Démo interactive d'Eng-inner" loading="lazy"></iframe>
+  </div>
+  <div class="ei-tips">
+    <div class="ei-tip"><b>1.</b> Cliquez sur « Importer une spec (PDF) », puis « Essayer avec l'exemple ».</div>
+    <div class="ei-tip"><b>2.</b> Coupez le réseau en haut à droite : l'analyse continue sur la base locale.</div>
+    <div class="ei-tip"><b>3.</b> Ouvrez les onglets Roadmap et Plan de recette, saisissez une mesure.</div>
+  </div>
+</section>
+
+<section class="ei-sec" aria-labelledby="ei-trust-title">
+  <span class="section-eyebrow">SÉCURITÉ ET DONNÉES</span>
+  <h2 class="ei-h2" id="ei-trust-title">Conçu pour les industries exigeantes</h2>
+  <div class="ei-trust">
+    <div><b>Fonctionne sur votre poste</b><span>Vos spécifications, plans de test et mesures ne quittent pas votre entreprise. L'outil reste utilisable sans réseau.</span></div>
+    <div><b>Sources visibles</b><span>Chaque produit indique d'où vient sa fiche : fiche Buy-inner revendiquée par le fabricant, ou fiche technique publiée sur le web.</span></div>
+    <div><b>L'ingénieur décide</b><span>L'outil propose et documente ; les essais en conditions réelles et la décision restent à votre équipe.</span></div>
+    <div><b>Pilotes sur mesure</b><span>Nous démarrons avec quelques clients pilotes, sur leurs propres cas, pour construire la version 1 avec eux.</span></div>
+  </div>
+</section>
+
+<section class="ei-final">
+  <span class="section-eyebrow">PROGRAMME PILOTE</span>
+  <h2 class="ei-h2">Testez-le sur vos propres équipements</h2>
+  <p>Nous recherchons des équipes du spatial, des drones, de l'aéronautique et de l'énergie pour les premiers pilotes d'Eng-inner.</p>
+  <div class="ei-ctas"><a class="ei-btn primary" href="services.html#contact" data-contact-subject="equipment_selection">Obtenir un devis</a></div>
+  <p class="ei-note">Eng-inner est en cours de développement. Cette page présente une démonstration : produits, fabricants, prix et datasheets sont fictifs.</p>
+</section>
+
+</main>
+
+<dialog class="ei-zoom" id="ei-zoom" aria-label="Capture agrandie">
+  <button class="ei-close" type="button" id="ei-zoom-close">Fermer</button>
+  <img id="ei-zoom-img" alt=""/>
+  <p id="ei-zoom-cap"></p>
+</dialog>
+
+<div id="modals-slot"></div>
+<div id="footer-slot"></div>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/animations.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  try { await loadLayout(); } catch (e) {}
+  const dlg = document.getElementById('ei-zoom'), zi = document.getElementById('ei-zoom-img'), zc = document.getElementById('ei-zoom-cap');
+  document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    zi.src = b.dataset.zoom; zi.alt = b.dataset.cap; zc.textContent = b.dataset.cap;
+    if (dlg.showModal) dlg.showModal(); else window.open(b.dataset.zoom, '_blank');
+  }));
+  document.getElementById('ei-zoom-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+});
+</script>
+</body>
+</html>
