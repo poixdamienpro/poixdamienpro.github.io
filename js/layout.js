@@ -12,7 +12,7 @@ async function loadLayout() {
     fetch(ROOT_PREFIX + 'partials/footer.html').then(r => r.text()),
   ]);
   document.getElementById('nav-slot').innerHTML = navHtml.replace(/\{\{root\}\}/g, ROOT_PREFIX);
-  document.documentElement.dataset.siteMode = hasMemberSession() ? 'member' : 'guest';
+  applySiteMode();
   const modalsSlot = document.getElementById('modals-slot');
   if (modalsSlot) modalsSlot.innerHTML = modalsHtml.replace(/\{\{root\}\}/g, ROOT_PREFIX);
   const footerSlot = document.getElementById('footer-slot');
@@ -41,6 +41,15 @@ function hasMemberSession() {
 }
 function applySiteMode() {
   document.documentElement.dataset.siteMode = hasMemberSession() ? 'member' : 'guest';
+  applyNavAccountVisibility();
+}
+// Le bouton de compte (à droite du menu) est toujours visible, sauf sur la page de présentation d'Eng-inner et sur la page
+// de connexion / création de compte pour un visiteur : le bouton y serait inutile ou redondant.
+function applyNavAccountVisibility() {
+  const nav = document.querySelector('nav.main');
+  if (!nav) return;
+  const page = window.CURRENT_PAGE || '';
+  nav.classList.toggle('nav-no-account', page === 'eng-inner' || (page === 'compte-acheteur' && !hasMemberSession()));
 }
 
 // Charge js/buyer.js dynamiquement (une seule fois, même si loadLayout()

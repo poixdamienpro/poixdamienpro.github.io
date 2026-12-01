@@ -27,6 +27,12 @@ const TRANSLATIONS = {
     nav_referencer:      'Référencer mon entreprise',
     footer_cgv:          'CGV',
     nav_pill:            '✓ Annuaire & specs 100% gratuits',
+    nav_faq:             'Questions fréquentes',
+    nav_contact:         'Contact',
+    nav_all_services:    'Tous nos services',
+    nav_drop_catalogue:  'Catalogue',
+    nav_drop_services:   'Services',
+    nav_badge_pilot:     'Pilote',
 
     // Footer
     footer_about:        'Qui sommes-nous',
@@ -798,6 +804,12 @@ const TRANSLATIONS = {
     nav_referencer:      'List my company',
     footer_cgv:          'Terms of sale',
     nav_pill:            '✓ Directory & specs 100% free',
+    nav_faq:             'FAQ',
+    nav_contact:         'Contact',
+    nav_all_services:    'All our services',
+    nav_drop_catalogue:  'Catalog',
+    nav_drop_services:   'Services',
+    nav_badge_pilot:     'Pilot',
 
     // Footer
     footer_about:        'About us',

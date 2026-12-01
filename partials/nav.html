@@ -1,47 +1,49 @@
-<!-- NAV -->
+<!-- NAV : trois onglets (Buy-inner, Nos services, Ressources), le compte toujours à droite -->
 <nav class="main">
   <a class="logo" href="{{root}}index.html">
     <img class="logo-full" src="{{root}}assets/logo-white.png" alt="Buy-inner"/>
   </a>
   <div class="nav-links" id="navLinks">
-    <a class="nav-link guest-only" data-page="services" href="{{root}}pages/services.html" data-href-en="{{root}}en/services.html" data-i18n="nav_services">Nos services</a>
-    <a class="nav-link guest-only" data-page="blog" href="{{root}}blog/index.html" data-href-en="{{root}}en/news.html" data-i18n="nav_actus_guides">Actualités et Guides techniques</a>
-    <div class="nav-item member-only">
-      <button class="nav-link nav-drop-btn" type="button" aria-expanded="false"><span data-i18n="nav_cat_annuaire">Annuaire</span><span class="nav-caret" aria-hidden="true">▾</span></button>
+    <div class="nav-item">
+      <button class="nav-link nav-drop-btn" type="button" aria-expanded="false"><span>Buy-inner</span><span class="nav-caret" aria-hidden="true">▾</span></button>
       <div class="nav-dropdown">
-        <a class="nav-drop-link" data-page="annuaire" href="{{root}}pages/annuaire.html" data-i18n="nav_annuaire">Fabricants</a>
-        <a class="nav-drop-link" data-page="systemiers" href="{{root}}pages/systemiers.html" data-i18n="nav_systemiers">Systémiers</a>
-        <a class="nav-drop-link" data-page="prestations" href="{{root}}pages/prestations.html" data-i18n="nav_prestations">Prestations</a>
-        <a class="nav-drop-link" data-page="secteurs" href="{{root}}pages/secteurs.html" data-i18n="nav_secteurs">Secteurs</a>
-        <a class="nav-drop-link" data-page="carte" href="{{root}}pages/carte.html" data-i18n="nav_carte">Carte de l'écosystème</a>
+        <a class="nav-drop-link" data-page="qui-sommes-nous" href="{{root}}pages/qui-sommes-nous.html"><span data-i18n="footer_about">Qui sommes-nous</span></a>
+        <a class="nav-drop-link" data-page="pricing" href="{{root}}pages/pricing.html"><span data-i18n="nav_tarifs">Offres</span></a>
+        <a class="nav-drop-link" data-page="submit" href="{{root}}pages/submit.html"><span data-i18n="nav_referencer">Référencer mon entreprise</span></a>
+        <a class="nav-drop-link member-only" data-page="supplier" href="{{root}}pages/supplier.html"><span data-i18n="nav_fournisseur">Espace fournisseur</span></a>
+        <a class="nav-drop-link" data-page="faq" href="{{root}}pages/faq.html"><span data-i18n="nav_faq">Questions fréquentes</span></a>
+        <a class="nav-drop-link" data-page="contact" href="{{root}}pages/services.html#contact"><span data-i18n="nav_contact">Contact</span></a>
       </div>
     </div>
-    <a class="nav-link member-only" data-page="catalogue" href="{{root}}pages/catalogue.html" data-i18n="nav_produits">Produits & Specs</a>
-    <div class="nav-item member-only">
+    <div class="nav-item">
+      <button class="nav-link nav-drop-btn" type="button" aria-expanded="false"><span data-i18n="nav_services">Nos services</span><span class="nav-caret" aria-hidden="true">▾</span></button>
+      <div class="nav-dropdown nav-dropdown-services">
+        <a class="nav-drop-link" data-page="services" href="{{root}}pages/services.html" data-href-en="{{root}}en/services.html"><span data-i18n="nav_all_services">Tous nos services</span></a>
+        <span class="nav-drop-title" data-i18n="nav_drop_catalogue">Catalogue</span>
+        <a class="nav-drop-link" data-page="catalogue" href="{{root}}pages/catalogue.html"><span data-i18n="nav_produits">Produits & Specs</span><svg class="nav-lock guest-only" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        <a class="nav-drop-link" data-page="annuaire" href="{{root}}pages/annuaire.html"><span data-i18n="nav_annuaire">Fabricants</span><svg class="nav-lock guest-only" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        <a class="nav-drop-link" data-page="systemiers" href="{{root}}pages/systemiers.html"><span data-i18n="nav_systemiers">Systémiers</span><svg class="nav-lock guest-only" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        <a class="nav-drop-link" data-page="prestations" href="{{root}}pages/prestations.html"><span data-i18n="nav_prestations">Prestations</span><svg class="nav-lock guest-only" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        <a class="nav-drop-link" data-page="secteurs" href="{{root}}pages/secteurs.html"><span data-i18n="nav_secteurs">Secteurs</span></a>
+        <a class="nav-drop-link" data-page="carte" href="{{root}}pages/carte.html"><span data-i18n="nav_carte">Carte de l'écosystème</span><svg class="nav-lock guest-only" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        <span class="nav-drop-title" data-i18n="nav_drop_services">Services</span>
+        <a class="nav-drop-link" data-page="appel-offres-rfq" href="{{root}}pages/appel-offres-rfq.html"><span data-i18n="nav_rfq">Appels d'offres RFQ</span></a>
+        <a class="nav-drop-link" data-page="eng-inner" href="{{root}}pages/eng-inner.html"><span>Eng-inner</span><span class="nav-badge" data-i18n="nav_badge_pilot">Pilote</span></a>
+      </div>
+    </div>
+    <div class="nav-item">
       <button class="nav-link nav-drop-btn" type="button" aria-expanded="false"><span data-i18n="nav_cat_ressources">Ressources</span><span class="nav-caret" aria-hidden="true">▾</span></button>
       <div class="nav-dropdown">
-        <a class="nav-drop-link" data-page="appel-offres-rfq" href="{{root}}pages/appel-offres-rfq.html" data-i18n="nav_rfq">Appels d'offres RFQ</a>
-        <a class="nav-drop-link" data-page="composants" href="{{root}}pages/composants.html" data-i18n="nav_composants">Composants</a>
         <a class="nav-drop-link" data-page="blog" href="{{root}}blog/index.html" data-i18n="nav_guides">Guides techniques</a>
         <a class="nav-drop-link" data-page="actus" href="{{root}}blog/actus.html" data-href-en="{{root}}en/news.html" data-i18n="nav_actus">Actualités</a>
       </div>
     </div>
-    <div class="nav-item member-only">
-      <button class="nav-link nav-drop-btn" type="button" aria-expanded="false"><span data-i18n="nav_cat_entreprise">Entreprise</span><span class="nav-caret" aria-hidden="true">▾</span></button>
-      <div class="nav-dropdown">
-        <a class="nav-drop-link" data-page="services" href="{{root}}pages/services.html" data-href-en="{{root}}en/services.html" data-i18n="nav_services">Nos services</a>
-        <a class="nav-drop-link" data-page="qui-sommes-nous" href="{{root}}pages/qui-sommes-nous.html" data-i18n="footer_about">Qui sommes-nous</a>
-        <a class="nav-drop-link" data-page="accompagnement" href="{{root}}pages/accompagnement-transformation-equipements.html" data-href-en="{{root}}en/equipment-transformation-support.html" data-i18n="nav_accompagnement">Accompagnement équipements</a>
-        <a class="nav-drop-link" data-page="pricing" href="{{root}}pages/pricing.html" data-i18n="nav_tarifs">Offres</a>
-      </div>
-    </div>
   </div>
   <div class="nav-right">
-    <span class="free-pill member-only" data-i18n="nav_pill">✓ Annuaire & specs 100% gratuits</span>
-    <a class="nav-link member-only" id="buyer-account-link" data-page="compte-acheteur" href="{{root}}pages/compte-acheteur.html" style="font-size:12px" data-i18n="nav_mon_compte">Mon compte</a>
-    <a class="nav-link member-only" data-page="supplier" href="{{root}}pages/supplier.html" style="font-size:12px" data-i18n="nav_fournisseur">Espace fournisseur</a>
-    <a class="btn-signup member-only" href="{{root}}pages/submit.html" data-i18n="nav_referencer">Référencer mon entreprise</a>
-    <a class="btn-signup guest-only" id="nav-login-signup" href="{{root}}pages/compte-acheteur.html" data-i18n="nav_login_signup">Se connecter</a>
+    <div class="nav-account">
+      <a class="btn-signup guest-only" id="nav-login-signup" href="{{root}}pages/compte-acheteur.html" data-i18n="nav_login_signup">Se connecter</a>
+      <a class="nav-link member-only" id="buyer-account-link" data-page="compte-acheteur" href="{{root}}pages/compte-acheteur.html" style="font-size:12px" data-i18n="nav_mon_compte">Mon compte</a>
+    </div>
     <div class="lang-switcher">
       <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" title="Français">FR</button>
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" title="English">EN</button>
