@@ -1,0 +1,45 @@
+// Hébergement du site sur Cloudflare : le Worker sert à la fois l'API (proxy Supabase, e-mails, Stripe…) et les fichiers
+// statiques du dépôt (anciennement servis par GitHub Pages). Déployé par Workers Builds à chaque push sur main.
+{
+  "name": "buyinner-supabase-proxy",
+  "main": "cloudflare/supabase-proxy-worker.js",
+  "compatibility_date": "2026-08-08",
+  "keep_vars": true,
+
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Adresses gardées telles quelles (/pages/faq.html), sans redirection vers /pages/faq.
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // Chemins traités par le code du Worker avant les fichiers statiques (même liste que dans le fetch du Worker).
+    "run_worker_first": [
+      "/api/*",
+      "/pages/entreprise.html",
+      "/pages/produit.html",
+      "/en/company.html",
+      "/en/product.html",
+      "/blog/actus.html",
+      "/blog/actu.html",
+      "/blog/actus.xml",
+      "/en/news.html",
+      "/en/news-item.html",
+      "/en/news.xml",
+      "/sitemap-fr.xml",
+      "/sitemap-en.xml"
+    ]
+  },
+
+  "routes": [
+    { "pattern": "www.buy-inner.com/*", "zone_name": "buy-inner.com" },
+    { "pattern": "*.buy-inner.com/api/*", "zone_name": "buy-inner.com" }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true }
+  }
+}

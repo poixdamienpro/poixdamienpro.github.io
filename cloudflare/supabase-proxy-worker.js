@@ -60,7 +60,12 @@ const SUPABASE_ORIGIN = 'https://pzejxwrtsglmiitbhpjr.supabase.co';
 // Cle publique "anon" — deliberement embarquable cote client (identique
 // a celle deja presente en clair dans js/data.js), pas un secret.
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6ZWp4d3J0c2dsbWlpdGJocGpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0MTEwNTMsImV4cCI6MjA5Njk4NzA1M30.-SpxNs7G_5nEuZCXL68lNVcCzFTyiaZc93dViix76Ok';
-const GITHUB_PAGES_ORIGIN = 'https://poixdamienpro.github.io';
+// Fichiers statiques du site, publiés avec le Worker (binding ASSETS de wrangler.jsonc), renseigné à chaque requête.
+let ASSETS = null;
+// Page statique du dépôt (ex. '/pages/produit.html'), sans passer par le code du Worker.
+function originFetch(path) {
+  return ASSETS.fetch(new Request(SITE_URL + path));
+}
 const RESEND_FROM = 'Buy-inner <noreply@buy-inner.com>';
 const STRIPE_API = 'https://api.stripe.com/v1';
 const SITE_URL = 'https://www.buy-inner.com';
@@ -1144,7 +1149,7 @@ const ldScript = obj => `<script type="application/ld+json" data-ssr="1">${JSON.
 // moteurs de recherche de ne pas l'indexer.
 async function handleEntityPage(kind, lang, request) {
   const url = new URL(request.url);
-  const originRes = await fetch(GITHUB_PAGES_ORIGIN + ENTITY_PATHS[kind][lang] + url.search);
+  const originRes = await originFetch(ENTITY_PATHS[kind][lang] + url.search);
   const response = new Response(originRes.body, originRes);
   response.headers.set('X-Robots-Tag', 'noindex, follow');
   return response;
@@ -1332,9 +1337,9 @@ async function fetchRpcRows(rpcName, params) {
   return Array.isArray(rows) ? rows : [];
 }
 
-// Page d'origine (coquille statique sur GitHub Pages) sous forme de Response, statut éventuellement forcé.
+// Page d'origine (coquille statique du dépôt) sous forme de Response, statut éventuellement forcé.
 async function newsShell(lang, kind, status) {
-  const res = await fetch(GITHUB_PAGES_ORIGIN + NEWS_SHELLS[newsLang(lang)][kind]);
+  const res = await originFetch(NEWS_SHELLS[newsLang(lang)][kind]);
   return status ? new Response(res.body, { status, headers: res.headers }) : res;
 }
 
@@ -1553,6 +1558,7 @@ async function handleStripeWebhook(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    ASSETS = env.ASSETS;
     const url = new URL(request.url);
 
     if (url.pathname === '/pages/entreprise.html') {
@@ -1621,8 +1627,14 @@ export default {
 
     if (!url.pathname.startsWith('/api/')) {
       // Page que le Worker ne traite plus (route Cloudflare restée configurée, par exemple annuaire.html depuis que le
-      // catalogue est réservé aux comptes) : servie telle quelle par l'origine, jamais un « Not found ».
-      return fetch(GITHUB_PAGES_ORIGIN + url.pathname + url.search);
+      // catalogue est réservé aux comptes) : servie telle quelle depuis les fichiers du site, jamais un « Not found ».
+      // Comme GitHub Pages : /blog/ sert /blog/index.html et /pages/faq sert /pages/faq.html.
+      if (url.pathname.endsWith('/')) return originFetch(url.pathname + 'index.html');
+      if (!/\.[a-z0-9]+$/i.test(url.pathname)) {
+        const html = await originFetch(url.pathname + '.html');
+        if (html.ok) return html;
+      }
+      return ASSETS.fetch(request);
     }
 
     // /api/rest/v1/... -> https://xxx.supabase.co/rest/v1/...

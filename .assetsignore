@@ -1,0 +1,10 @@
+# Fichiers techniques jamais publiés sur le site (GitHub Pages ne les publiait pas non plus)
+.git
+.gitignore
+.gstack
+.wrangler
+.assetsignore
+.dev.vars*
+node_modules
+wrangler.jsonc
+CNAME
