@@ -2,6 +2,7 @@
 // statiques du dépôt (anciennement servis par GitHub Pages). Déployé par Workers Builds à chaque push sur main.
 {
   "name": "buyinner-supabase-proxy",
+  "account_id": "e27a2e9c69ae9d743fff759f89b82abd",
   "main": "cloudflare/supabase-proxy-worker.js",
   "compatibility_date": "2026-08-08",
   "keep_vars": true,
