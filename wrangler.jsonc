@@ -37,6 +37,8 @@
   ],
   "workers_dev": true,
   "preview_urls": true,
+  // Aperçus par branche (Workers Builds, commande `npx wrangler preview`) : bloc requis, même vide.
+  "previews": {},
 
   "observability": {
     "enabled": true,
